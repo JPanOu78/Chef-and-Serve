@@ -56,6 +56,9 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
   - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt.
 - **Yellow / Gold Tier (4★+ Rule)**:
   - Gold Ingots, Raw Gold, and yellow-grade modded minerals drop strictly from **4-star and 5-star customers**.
+  - **Yellow Name (`Rarity.UNCOMMON`) Elimination in Tier 1–2**: Fixed an issue where items with yellow hover names (`Rarity.UNCOMMON` in vanilla/mods) were previously mapped to Tier 2. All `Rarity.UNCOMMON` items are now strictly mapped to **Tier 4 (Yellow Tier)**.
+  - **Tier 1 & Tier 2 Rarity Sanitizer**: Enforced that Tier 1 and Tier 2 reward pools ONLY drop items with `Rarity.COMMON` (white names).
+  - **Removed `minecraft:enchanted_book` from Tier 2**: Enchanted books have `Rarity.UNCOMMON` (yellow name) and have been removed from `customer_rewards/tier_2.json`, keeping them exclusively in Tier 3+.
   - Tier 3 customers drop Diamonds (1-2), Eye of Ender, Ghast Tears, Lapis, Amethyst, and Enchanted Books.
   - Tier 5 VIPs drop Netherite Scraps, Netherite Ingots, God-tier mod minerals (Vibranium, Unobtainium, Draconium, Calorite, Ignitium, Void Cores).
 

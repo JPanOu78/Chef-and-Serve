@@ -128,15 +128,46 @@ public class DynamicRewardHelper {
     }
 
     private static int evaluateMaterialTier(Item item, ResourceLocation id, String path) {
-        int tier = evaluateBaseMaterialTier(item, id, path);
+        Rarity rarity = item.components().getOrDefault(DataComponents.RARITY, Rarity.COMMON);
+        int tier = evaluateBaseMaterialTier(item, id, path, rarity);
+
+        // User Rule: Yellow items (Rarity.UNCOMMON has ChatFormatting.YELLOW hover name) belong strictly to Tier 4+ (Yellow Tier)
+        if (rarity == Rarity.UNCOMMON && tier < 4) {
+            tier = 4;
+        }
+
+        // User Rule: Aqua items (Rarity.RARE has ChatFormatting.AQUA hover name) belong strictly to Tier 3+
+        if (rarity == Rarity.RARE && tier < 3) {
+            tier = 3;
+        }
+
+        // User Rule: Purple items (Rarity.EPIC has ChatFormatting.LIGHT_PURPLE hover name) belong strictly to Tier 5
+        if (rarity == Rarity.EPIC && tier < 5) {
+            tier = 5;
+        }
+
         // User Rule: ALL Gems must drop at Tier 3 or higher (3★+)
         if (isGemItem(item, path) && tier < 3) {
             tier = 3;
         }
+
         // User Rule: ALL Cores must drop at Tier 4 or 5 (strictly NO cores at Tier 1-3)
         if (isCoreItem(path) && tier < 4) {
             tier = 4;
         }
+
+        // User Rule: Yellow / Gold minerals drop strictly at Tier 4+
+        if ((path.contains("gold") || path.contains("yellow")) && tier < 4) {
+            tier = 4;
+        }
+
+        // STRICT TIER 1 & 2 SANITIZER:
+        // Tier 1 and Tier 2 MUST ONLY contain Rarity.COMMON (White name) items.
+        // If an item is NOT COMMON (e.g. UNCOMMON yellow, RARE aqua, EPIC purple), it cannot drop in Tier 1 or 2!
+        if (tier <= 2 && rarity != Rarity.COMMON) {
+            tier = (rarity == Rarity.UNCOMMON) ? 4 : (rarity == Rarity.RARE ? 3 : 5);
+        }
+
         return tier;
     }
 
@@ -156,7 +187,7 @@ public class DynamicRewardHelper {
         return item.builtInRegistryHolder().tags().anyMatch(t -> t.location().toString().toLowerCase().contains("gem"));
     }
 
-    private static int evaluateBaseMaterialTier(Item item, ResourceLocation id, String path) {
+    private static int evaluateBaseMaterialTier(Item item, ResourceLocation id, String path, Rarity rarity) {
         // 1. Tier 5 (Legendary / End-Game God Materials & Legendary Boss Cores)
         if (path.contains("unobtainium") || path.contains("vibranium") || path.contains("allthemodium")
                 || path.contains("draconi") || path.contains("void_core") || path.contains("volcano_core")
@@ -191,7 +222,7 @@ public class DynamicRewardHelper {
             return 3;
         }
 
-        // 4. Tier 2 (Uncommon: Osmium, Lead, Silver, Nickel & Basic Metals - strictly NO gems or cores)
+        // 4. Tier 2 (Uncommon: Osmium, Lead, Silver, Nickel & Basic Metals - strictly NO gems, cores, or yellow/uncommon items)
         if (path.contains("osmium") || path.contains("lead") || path.contains("silver")
                 || path.contains("nickel")
                 || path.contains("iron") || path.contains("redstone")
@@ -200,7 +231,7 @@ public class DynamicRewardHelper {
             return 2;
         }
 
-        // 5. Tier 1 (Common: Zinc, Tin, Aluminum, Bauxite, Apatite, Copper, Coal, Nuggets - strictly NO gems or cores)
+        // 5. Tier 1 (Common: Zinc, Tin, Aluminum, Bauxite, Apatite, Copper, Coal, Nuggets - strictly NO gems, cores, or yellow/uncommon items)
         if (path.contains("zinc") || path.contains("tin") || path.contains("aluminum")
                 || path.contains("aluminium") || path.contains("bauxite") || path.contains("apatite")
                 || path.contains("copper") || path.contains("coal") || path.contains("charcoal")
@@ -208,12 +239,12 @@ public class DynamicRewardHelper {
             return 1;
         }
 
-        // Fallback by item rarity
-        Rarity rarity = item.components().getOrDefault(DataComponents.RARITY, Rarity.COMMON);
+        // Fallback by item rarity:
+        // UNCOMMON in Minecraft renders with a YELLOW hover name -> strictly Tier 4 (Yellow Tier)
         return switch (rarity) {
             case EPIC -> 5;
             case RARE -> 3;
-            case UNCOMMON -> 2;
+            case UNCOMMON -> 4;
             default -> 1;
         };
     }
