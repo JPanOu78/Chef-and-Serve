@@ -9,6 +9,7 @@ import com.mrzero784.chefandserve.common.component.ModDataComponents;
 import com.mrzero784.chefandserve.common.entity.ModEntities;
 import com.mrzero784.chefandserve.common.event.CommonModEvents;
 import com.mrzero784.chefandserve.common.config.ChefServerConfig;
+import com.mrzero784.chefandserve.common.config.CustomLootConfig;
 import com.mrzero784.chefandserve.common.item.ModCreativeTabs;
 import com.mrzero784.chefandserve.common.item.ModItems;
 import com.mrzero784.chefandserve.common.menu.ModMenuTypes;
@@ -30,6 +31,7 @@ public class ChefAndServe {
         LOGGER.info("Initializing Chef and Serve: The Culinary Exchange...");
 
         modContainer.registerConfig(ModConfig.Type.SERVER, ChefServerConfig.SPEC, "chefandserve-server.toml");
+        modContainer.registerConfig(ModConfig.Type.COMMON, CustomLootConfig.SPEC, "customlootconfig.toml");
 
         ModDataComponents.register(modEventBus);
         ModAttachments.register(modEventBus);

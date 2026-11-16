@@ -64,7 +64,12 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
 - **Loot Table Refinements**:
   - Removed `minecraft:enchanted_book` from `customer_rewards/tier_2.json` to preserve clean progression.
 
-#### 6. Smart Pathfinding & Collision Improvements
+#### 6. Custom Loot Drop Configuration (`customlootconfig.toml`)
+- **Dedicated Custom Loot Config**: Added `CustomLootConfig.java` registered as `customlootconfig.toml` in the global Minecraft config directory.
+- **Enable/Disable Toggle**: When `enabled = true`, customer service rewards strictly use the 5-tier loot lists and roll counts configured in `customlootconfig.toml`. When `false`, the default dynamic scanner and loot tables operate normally.
+- **Flexible Syntax**: Supports `"modid:item_name"`, `"modid:item_name:count"`, `"modid:item_name:min-max"`, and `"modid:item_name:min-max:weight"`.
+
+#### 7. Smart Pathfinding & Collision Improvements
 - Eliminated entity collision pushbacks against dining tables.
 - Enhanced approach angle detection for chairs and sofas.
 - Proximity stuck-detection auto-mount when within 2.5 blocks of the assigned chair.

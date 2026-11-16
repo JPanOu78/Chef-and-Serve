@@ -553,19 +553,24 @@ public class CustomerInteractEvents {
         if (order.isOffMenu() && cTier >= 3) {
             cTier = Math.min(5, cTier + 1); // +1 Loot Tier for off-menu orders!
         }
-        ResourceLocation lootTableId = ResourceLocation.fromNamespaceAndPath(ChefAndServe.MOD_ID, "customer_rewards/tier_" + cTier);
-        ResourceKey<LootTable> lootKey = ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
-        LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootKey);
+        List<ItemStack> drops;
+        if (com.mrzero784.chefandserve.common.config.CustomLootConfig.isCustomLootEnabled()) {
+            drops = new ArrayList<>(com.mrzero784.chefandserve.common.config.CustomLootConfig.rollCustomLoot(cTier, order.getServedStars(), mob.getRandom()));
+        } else {
+            ResourceLocation lootTableId = ResourceLocation.fromNamespaceAndPath(ChefAndServe.MOD_ID, "customer_rewards/tier_" + cTier);
+            ResourceKey<LootTable> lootKey = ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
+            LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootKey);
 
-        LootParams params = new LootParams.Builder(serverLevel)
-                .withParameter(LootContextParams.THIS_ENTITY, mob)
-                .withParameter(LootContextParams.ORIGIN, mob.position())
-                .create(LootContextParamSets.GIFT);
+            LootParams params = new LootParams.Builder(serverLevel)
+                    .withParameter(LootContextParams.THIS_ENTITY, mob)
+                    .withParameter(LootContextParams.ORIGIN, mob.position())
+                    .create(LootContextParamSets.GIFT);
 
-        List<ItemStack> drops = new ArrayList<>(lootTable.getRandomItems(params));
+            drops = new ArrayList<>(lootTable.getRandomItems(params));
 
-        // Add dynamic modded minerals, ingots, and gems from all installed mods!
-        drops.addAll(com.mrzero784.chefandserve.common.util.DynamicRewardHelper.rollBonusRewards(cTier, order.getServedStars(), mob.getRandom()));
+            // Add dynamic modded minerals, ingots, and gems from all installed mods!
+            drops.addAll(com.mrzero784.chefandserve.common.util.DynamicRewardHelper.rollBonusRewards(cTier, order.getServedStars(), mob.getRandom()));
+        }
 
         // Fallback if empty
         if (drops.isEmpty() && mob instanceof PathfinderMob pathfinderMob) {

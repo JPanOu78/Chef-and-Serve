@@ -657,17 +657,22 @@ public class ChefCustomerEntity extends PathfinderMob implements MenuProvider {
         if (isOffMenu() && cTier >= 3) {
             cTier = Math.min(5, cTier + 1);
         }
-        ResourceLocation lootTableId = ResourceLocation.fromNamespaceAndPath(ChefAndServe.MOD_ID, "customer_rewards/tier_" + cTier);
-        ResourceKey<LootTable> lootKey = ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
-        LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootKey);
+        List<ItemStack> drops;
+        if (com.mrzero784.chefandserve.common.config.CustomLootConfig.isCustomLootEnabled()) {
+            drops = new ArrayList<>(com.mrzero784.chefandserve.common.config.CustomLootConfig.rollCustomLoot(cTier, servedStars, random));
+        } else {
+            ResourceLocation lootTableId = ResourceLocation.fromNamespaceAndPath(ChefAndServe.MOD_ID, "customer_rewards/tier_" + cTier);
+            ResourceKey<LootTable> lootKey = ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
+            LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(lootKey);
 
-        LootParams params = new LootParams.Builder(serverLevel)
-                .withParameter(LootContextParams.THIS_ENTITY, this)
-                .withParameter(LootContextParams.ORIGIN, this.position())
-                .create(LootContextParamSets.GIFT);
+            LootParams params = new LootParams.Builder(serverLevel)
+                    .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .withParameter(LootContextParams.ORIGIN, this.position())
+                    .create(LootContextParamSets.GIFT);
 
-        List<ItemStack> drops = new ArrayList<>(lootTable.getRandomItems(params));
-        drops.addAll(com.mrzero784.chefandserve.common.util.DynamicRewardHelper.rollBonusRewards(cTier, servedStars, random));
+            drops = new ArrayList<>(lootTable.getRandomItems(params));
+            drops.addAll(com.mrzero784.chefandserve.common.util.DynamicRewardHelper.rollBonusRewards(cTier, servedStars, random));
+        }
 
         if (drops.isEmpty()) {
             CustomerVariant variant = getVariant();
