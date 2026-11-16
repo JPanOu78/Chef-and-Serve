@@ -62,7 +62,7 @@ public class CustomLootConfig {
         // Tier 1
         BUILDER.push("tier_1");
         TIER_1_ITEMS = BUILDER
-                .comment("List of custom loot items for Tier 1 customers (1★ Eatery)")
+                .comment("List of custom loot items for Tier 1 customers (1★)")
                 .defineList("items", List.of(
                         "minecraft:emerald:1-2:40",
                         "minecraft:coal:2-5:30",
@@ -78,7 +78,7 @@ public class CustomLootConfig {
         // Tier 2
         BUILDER.push("tier_2");
         TIER_2_ITEMS = BUILDER
-                .comment("List of custom loot items for Tier 2 customers (2★ Bistro)")
+                .comment("List of custom loot items for Tier 2 customers (2★)")
                 .defineList("items", List.of(
                         "minecraft:emerald:2-4:35",
                         "minecraft:iron_ingot:2-3:30",
@@ -93,7 +93,7 @@ public class CustomLootConfig {
         // Tier 3
         BUILDER.push("tier_3");
         TIER_3_ITEMS = BUILDER
-                .comment("List of custom loot items for Tier 3 customers (3★ Fine Dining)")
+                .comment("List of custom loot items for Tier 3 customers (3★)")
                 .defineList("items", List.of(
                         "minecraft:emerald:4-8:30",
                         "minecraft:iron_ingot:3-5:20",
@@ -110,7 +110,7 @@ public class CustomLootConfig {
         // Tier 4
         BUILDER.push("tier_4");
         TIER_4_ITEMS = BUILDER
-                .comment("List of custom loot items for Tier 4 customers (4★ Gourmet Grand)")
+                .comment("List of custom loot items for Tier 4 customers (4★)")
                 .defineList("items", List.of(
                         "minecraft:emerald:8-14:35",
                         "minecraft:gold_ingot:2-5:25",
@@ -126,7 +126,7 @@ public class CustomLootConfig {
         // Tier 5
         BUILDER.push("tier_5");
         TIER_5_ITEMS = BUILDER
-                .comment("List of custom loot items for Tier 5 customers (5★ Michelin VIP)")
+                .comment("List of custom loot items for Tier 5 customers (5★)")
                 .defineList("items", List.of(
                         "minecraft:emerald:16-32:40",
                         "minecraft:netherite_scrap:1:25",
