@@ -14,14 +14,8 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
   - Configurable `rolls` count per Customer Tier.
 
 ### Changed & Improved
-- **5-Rarity Dynamic Reward System (Option A)**:
-  - Re-architected dynamic reward distribution into 5 distinct rarities: `COMMON`, `UNCOMMON`, `RARE`, `EPIC`, and `LEGENDARY`.
-  - Implemented exact customer tier weighted roll probabilities:
-    - **Customer Tier 1 (1★)**: Common **70%** | Uncommon **20%** | Rare **10%** | Epic 0% | Legendary 0%
-    - **Customer Tier 2 (2★)**: Common **60%** | Uncommon **30%** | Rare **10%** | Epic 0% | Legendary 0%
-    - **Customer Tier 3 (3★)**: Common **50%** | Uncommon **30%** | Rare **20%** | Epic 0% | Legendary 0%
-    - **Customer Tier 4 (4★)**: Common **20%** | Uncommon **40%** | Rare **30%** | Epic **8%** | Legendary **2%**
-    - **Customer Tier 5 (5★)**: Common **10%** | Uncommon **20%** | Rare **35%** | Epic **25%** | Legendary **10%**
+- **Updated Loot Chance**:
+  - Re-architected and updated dynamic reward drop chances across all 5 Customer Tiers based on 5 rarity brackets (`COMMON`, `UNCOMMON`, `RARE`, `EPIC`, and `LEGENDARY`).
 
 ### Fixed
 - **Strict BlockItem Exclusion (Basalt & Stones)**:
