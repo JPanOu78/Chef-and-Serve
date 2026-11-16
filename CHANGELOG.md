@@ -4,6 +4,38 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
 
 ---
 
+## [1.0.1] - 2026-11-16
+
+### Added
+- **Dedicated Custom Loot Configuration (`customlootconfig.toml`)**:
+  - Registered as `customlootconfig.toml` in `.minecraft/config/` for easy modpack and server customization.
+  - Added master `enabled` boolean switch: when set to `true`, customer loot drops are drawn strictly from user-defined 5-tier loot lists rather than the default dynamic scanner.
+  - Flexible syntax supporting `"modid:item_name"`, `"modid:item_name:count"`, `"modid:item_name:min-max"`, and `"modid:item_name:min-max:weight"`.
+  - Configurable `rolls` count per Customer Tier.
+
+### Changed & Improved
+- **5-Rarity Dynamic Reward System (Option A)**:
+  - Re-architected dynamic reward distribution into 5 distinct rarities: `COMMON`, `UNCOMMON`, `RARE`, `EPIC`, and `LEGENDARY`.
+  - Implemented exact customer tier weighted roll probabilities:
+    - **Customer Tier 1 (1★)**: Common **70%** | Uncommon **20%** | Rare **10%** | Epic 0% | Legendary 0%
+    - **Customer Tier 2 (2★)**: Common **60%** | Uncommon **30%** | Rare **10%** | Epic 0% | Legendary 0%
+    - **Customer Tier 3 (3★)**: Common **50%** | Uncommon **30%** | Rare **20%** | Epic 0% | Legendary 0%
+    - **Customer Tier 4 (4★)**: Common **20%** | Uncommon **40%** | Rare **30%** | Epic **8%** | Legendary **2%**
+    - **Customer Tier 5 (5★)**: Common **10%** | Uncommon **20%** | Rare **35%** | Epic **25%** | Legendary **10%**
+
+### Fixed
+- **Strict BlockItem Exclusion (Basalt & Stones)**:
+  - Blocked all placeable block items (`item instanceof BlockItem`) from ever dropping as customer rewards, permanently preventing building stones (Basalt, Deepslate, Stone, Tuff, Blackstone, Granite, Diorite, Andesite, etc.) and unmined ore blocks from dropping as restaurant loot. Preserved `minecraft:obsidian` as the sole high-tier mineral block.
+  - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt blocks.
+- **Yellow Hover Name (`Rarity.UNCOMMON`) Fix & Tier 1–2 Sanitizer**:
+  - Resolved an issue where items with yellow hover names (`Rarity.UNCOMMON` in vanilla and mods) were previously mapped to Tier 2. All `Rarity.UNCOMMON` items are now properly mapped to **Tier 4 (Yellow Tier)**.
+  - Enforced strict sanitizer ensuring Customer Tier 1 and Tier 2 only drop `Rarity.COMMON` items (white hover names).
+  - Removed `minecraft:enchanted_book` (yellow hover name) from `customer_rewards/tier_2.json`.
+- **Boss & Machinery Core Rebalancing**:
+  - All core items are strictly locked to **Epic** and **Legendary**; legendary boss cores (such as Cataclysm's `volcano_core`, `ignis_core`, `void_core`, `ancient_core`, and `burning_ashes`) are locked to **Tier 5 Customers**, preventing low-tier drops.
+
+---
+
 ## [1.0.0] - Official Release (2026-11-16)
 
 ### Major Highlights & New Features
@@ -42,34 +74,18 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
 - **Pure Item Stacking**:
   - Meals stack cleanly up to 64 without intrusive perishable timers.
 
-#### 5. Dynamic Reward Scanner & 5-Rarity Percentage System (Option A)
+#### 5. Dynamic Reward Scanner & Gem Economy
 - **Universal Cross-Mod Mineral Scanner**:
-  - Scans and indexes ingots, gems, ores, and raw materials from Vanilla Minecraft and ANY installed mod at runtime into 5 distinct Reward Rarities: `COMMON`, `UNCOMMON`, `RARE`, `EPIC`, and `LEGENDARY`.
-- **Exact Customer Tier Weighted Roll Percentages (Option A)**:
-  - **Tier 1 (1★)**: Common **70%** | Uncommon **20%** | Rare **10%** | Epic 0% | Legendary 0%
-  - **Tier 2 (2★)**: Common **60%** | Uncommon **30%** | Rare **10%** | Epic 0% | Legendary 0%
-  - **Tier 3 (3★)**: Common **50%** | Uncommon **30%** | Rare **20%** | Epic 0% | Legendary 0%
-  - **Tier 4 (4★)**: Common **20%** | Uncommon **40%** | Rare **30%** | Epic **8%** | Legendary **2%**
-  - **Tier 5 (5★ VIP)**: Common **10%** | Uncommon **20%** | Rare **35%** | Epic **25%** | Legendary **10%**
-- **5-Rarity Classification**:
-  - **Common**: Iron, Copper, Coal, Zinc, Tin, Aluminum, Flint, Nuggets (basic resources).
-  - **Uncommon**: Gold, Redstone, Glowstone, Steel, Silver, Lead, Nickel, Osmium, Bronze, Brass (advanced metals & gold).
-  - **Rare**: Diamond, Emerald, Lapis, Amethyst, Quartz, Rubies, Sapphires, Topaz, Fluorite, Evolution stones, Mithril (gems & rare metals).
-  - **Epic**: Machinery/Magical Cores, Heavy Cores, Ghast Tears, Blaze Rods, EXP Bottles, Desh, Ostrum, Iridium, Obsidian (epic magic & space materials).
-  - **Legendary**: Netherite Ingot/Scrap, Volcano Core, Ignis Core, Void Core, Ancient Core, Totem of Undying, Echo Shard, Vibranium, Unobtainium, Calorite, Ignitium, Awakened (boss & end-game god materials).
-- **Stone & Ground Block Blacklist**:
-  - Excluded plain building rocks and ground materials (Basalt, Deepslate, Tuff, Stone, Blackstone, Granite, Diorite, Andesite, Calcite, Sand, Gravel, etc.) and construction blocks (slabs, stairs, walls) from candidate reward pools.
-  - **Universal `BlockItem` Exclusion**: Enforced that all placeable blocks (`item instanceof BlockItem`) are 100% blocked from dynamic reward scanning (with `minecraft:obsidian` preserved as the sole high-tier mineral block in Tier 4), permanently guaranteeing that stones like Basalt, Deepslate, or unmined ore blocks can never drop as restaurant loot.
-  - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt.
-- **Loot Table Refinements**:
-  - Removed `minecraft:enchanted_book` from `customer_rewards/tier_2.json` to preserve clean progression.
+  - Scans and indexes ingots, gems, ores, and raw materials from Vanilla Minecraft and ANY installed mod at runtime into 5 distinct reward tiers.
+- **Gem Economy (3★+ Rule)**:
+  - All Gems (Diamonds, Quartz, Certus Quartz, Amethyst, Rubies, Sapphires, Topaz, Fluorite, etc.) strictly drop from **3-star customers and higher**.
+  - Tier 1 and Tier 2 customers drop utility resources (Coal, Copper, Iron, Redstone, Tin, Zinc, Aluminum, Lead, Osmium, Silver, Nickel) with zero gems.
+- **Yellow / Gold Tier (4★+ Rule)**:
+  - Gold Ingots, Raw Gold, and yellow-grade modded minerals drop strictly from **4-star and 5-star customers**.
+  - Tier 3 customers drop Diamonds (1-2), Eye of Ender, Ghast Tears, Lapis, Amethyst, and Enchanted Books.
+  - Tier 5 VIPs drop Netherite Scraps, Netherite Ingots, God-tier mod minerals (Vibranium, Unobtainium, Draconium, Calorite, Ignitium, Void Cores).
 
-#### 6. Custom Loot Drop Configuration (`customlootconfig.toml`)
-- **Dedicated Custom Loot Config**: Added `CustomLootConfig.java` registered as `customlootconfig.toml` in the global Minecraft config directory.
-- **Enable/Disable Toggle**: When `enabled = true`, customer service rewards strictly use the 5-tier loot lists and roll counts configured in `customlootconfig.toml`. When `false`, the default dynamic scanner and loot tables operate normally.
-- **Flexible Syntax**: Supports `"modid:item_name"`, `"modid:item_name:count"`, `"modid:item_name:min-max"`, and `"modid:item_name:min-max:weight"`.
-
-#### 7. Smart Pathfinding & Collision Improvements
+#### 6. Smart Pathfinding & Collision Improvements
 - Eliminated entity collision pushbacks against dining tables.
 - Enhanced approach angle detection for chairs and sofas.
 - Proximity stuck-detection auto-mount when within 2.5 blocks of the assigned chair.

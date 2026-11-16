@@ -48,20 +48,17 @@ public class DynamicRewardHelper {
 
         // Vanilla base fallback guarantees
         RARITY_MINERAL_CACHE.get(RewardRarity.COMMON).addAll(List.of(
-                Items.COAL, Items.COPPER_INGOT, Items.RAW_COPPER, Items.IRON_INGOT, Items.RAW_IRON, Items.IRON_NUGGET, Items.FLINT
-        ));
+                Items.COAL, Items.COPPER_INGOT, Items.RAW_COPPER, Items.IRON_INGOT, Items.RAW_IRON, Items.IRON_NUGGET,
+                Items.FLINT));
         RARITY_MINERAL_CACHE.get(RewardRarity.UNCOMMON).addAll(List.of(
-                Items.GOLD_INGOT, Items.RAW_GOLD, Items.REDSTONE, Items.GLOWSTONE_DUST
-        ));
+                Items.GOLD_INGOT, Items.RAW_GOLD, Items.REDSTONE, Items.GLOWSTONE_DUST));
         RARITY_MINERAL_CACHE.get(RewardRarity.RARE).addAll(List.of(
-                Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.QUARTZ, Items.AMETHYST_SHARD, Items.PRISMARINE_SHARD, Items.ENDER_PEARL
-        ));
+                Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.QUARTZ, Items.AMETHYST_SHARD,
+                Items.PRISMARINE_SHARD, Items.ENDER_PEARL));
         RARITY_MINERAL_CACHE.get(RewardRarity.EPIC).addAll(List.of(
-                Items.EXPERIENCE_BOTTLE, Items.OBSIDIAN, Items.GHAST_TEAR, Items.BLAZE_ROD, Items.ENDER_EYE
-        ));
+                Items.EXPERIENCE_BOTTLE, Items.OBSIDIAN, Items.GHAST_TEAR, Items.BLAZE_ROD, Items.ENDER_EYE));
         RARITY_MINERAL_CACHE.get(RewardRarity.LEGENDARY).addAll(List.of(
-                Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT, Items.ECHO_SHARD, Items.TOTEM_OF_UNDYING
-        ));
+                Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT, Items.ECHO_SHARD, Items.TOTEM_OF_UNDYING));
 
         // Scan all registered items across Minecraft and ALL installed mods!
         for (Item item : BuiltInRegistries.ITEM) {
@@ -244,36 +241,50 @@ public class DynamicRewardHelper {
         return switch (customerTier) {
             case 1 -> {
                 // Tier 1: Common 70%, Uncommon 20%, Rare 10%
-                if (roll < 70) yield RewardRarity.COMMON;
-                if (roll < 90) yield RewardRarity.UNCOMMON;
+                if (roll < 70)
+                    yield RewardRarity.COMMON;
+                if (roll < 90)
+                    yield RewardRarity.UNCOMMON;
                 yield RewardRarity.RARE;
             }
             case 2 -> {
                 // Tier 2: Common 60%, Uncommon 30%, Rare 10%
-                if (roll < 60) yield RewardRarity.COMMON;
-                if (roll < 90) yield RewardRarity.UNCOMMON;
+                if (roll < 60)
+                    yield RewardRarity.COMMON;
+                if (roll < 90)
+                    yield RewardRarity.UNCOMMON;
                 yield RewardRarity.RARE;
             }
             case 3 -> {
                 // Tier 3: Common 50%, Uncommon 30%, Rare 20%
-                if (roll < 50) yield RewardRarity.COMMON;
-                if (roll < 80) yield RewardRarity.UNCOMMON;
+                if (roll < 50)
+                    yield RewardRarity.COMMON;
+                if (roll < 80)
+                    yield RewardRarity.UNCOMMON;
                 yield RewardRarity.RARE;
             }
             case 4 -> {
                 // Tier 4: Common 20%, Uncommon 40%, Rare 30%, Epic 8%, Legendary 2%
-                if (roll < 20) yield RewardRarity.COMMON;
-                if (roll < 60) yield RewardRarity.UNCOMMON;
-                if (roll < 90) yield RewardRarity.RARE;
-                if (roll < 98) yield RewardRarity.EPIC;
+                if (roll < 20)
+                    yield RewardRarity.COMMON;
+                if (roll < 60)
+                    yield RewardRarity.UNCOMMON;
+                if (roll < 90)
+                    yield RewardRarity.RARE;
+                if (roll < 98)
+                    yield RewardRarity.EPIC;
                 yield RewardRarity.LEGENDARY;
             }
             case 5 -> {
                 // Tier 5: Common 10%, Uncommon 20%, Rare 35%, Epic 25%, Legendary 10%
-                if (roll < 10) yield RewardRarity.COMMON;
-                if (roll < 30) yield RewardRarity.UNCOMMON;
-                if (roll < 65) yield RewardRarity.RARE;
-                if (roll < 90) yield RewardRarity.EPIC;
+                if (roll < 10)
+                    yield RewardRarity.COMMON;
+                if (roll < 30)
+                    yield RewardRarity.UNCOMMON;
+                if (roll < 65)
+                    yield RewardRarity.RARE;
+                if (roll < 90)
+                    yield RewardRarity.EPIC;
                 yield RewardRarity.LEGENDARY;
             }
             default -> RewardRarity.COMMON;
@@ -289,7 +300,8 @@ public class DynamicRewardHelper {
         RewardRarity[] all = RewardRarity.values();
         for (int i = rarity.ordinal() - 1; i >= 0; i--) {
             List<Item> fb = RARITY_MINERAL_CACHE.get(all[i]);
-            if (fb != null && !fb.isEmpty()) return fb;
+            if (fb != null && !fb.isEmpty())
+                return fb;
         }
         return Collections.emptyList();
     }
@@ -298,7 +310,8 @@ public class DynamicRewardHelper {
         return switch (rarity) {
             case COMMON -> 2 + random.nextInt(4); // 2-5 common
             case UNCOMMON -> 1 + random.nextInt(3); // 1-3 uncommon
-            case RARE -> (mineral == Items.DIAMOND || mineral == Items.EMERALD) ? 1 : (1 + random.nextInt(2)); // 1-2 gems
+            case RARE -> (mineral == Items.DIAMOND || mineral == Items.EMERALD) ? 1 : (1 + random.nextInt(2)); // 1-2
+                                                                                                               // gems
             case EPIC -> 1 + (random.nextInt(100) < 30 ? 1 : 0); // 1-2 epic
             case LEGENDARY -> 1; // 1 legendary
         };
@@ -314,7 +327,8 @@ public class DynamicRewardHelper {
         for (int i = 0; i < count; i++) {
             RewardRarity rolledRarity = rollRarityForCustomerTier(cTier, random);
             List<Item> pool = getPoolWithFallback(rolledRarity);
-            if (pool.isEmpty()) continue;
+            if (pool.isEmpty())
+                continue;
 
             Item mineral = pool.get(random.nextInt(pool.size()));
             int quantity = getDropQuantity(rolledRarity, mineral, random);
