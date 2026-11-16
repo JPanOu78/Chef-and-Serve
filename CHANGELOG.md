@@ -42,25 +42,26 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
 - **Pure Item Stacking**:
   - Meals stack cleanly up to 64 without intrusive perishable timers.
 
-#### 5. Dynamic Reward Scanner & Gem Economy
+#### 5. Dynamic Reward Scanner & 5-Rarity Percentage System (Option A)
 - **Universal Cross-Mod Mineral Scanner**:
-  - Scans and indexes ingots, gems, ores, and raw materials from Vanilla Minecraft and ANY installed mod at runtime into 5 distinct reward tiers.
-- **Gem Economy (3★+ Rule)**:
-  - All Gems (Diamonds, Quartz, Certus Quartz, Amethyst, Rubies, Sapphires, Topaz, Fluorite, etc.) strictly drop from **3-star customers and higher**.
-  - Tier 1 and Tier 2 customers drop utility resources (Coal, Copper, Iron, Redstone, Tin, Zinc, Aluminum, Lead, Osmium, Silver, Nickel) with zero gems.
-- **Boss & Machinery Core Rebalancing (Tier 4–5 Rule)**:
-  - All Cores (`*_core`, `core_*`) are strictly gated to **Tier 4 (Epic)** and **Tier 5 (Legendary)**.
-  - Legendary boss cores (such as Cataclysm's `volcano_core`, `ignis_core`, `void_core`, `ancient_core`, and `burning_ashes`) are locked to **Tier 5 VIPs**, completely preventing them from appearing in Tier 1–2 pools.
+  - Scans and indexes ingots, gems, ores, and raw materials from Vanilla Minecraft and ANY installed mod at runtime into 5 distinct Reward Rarities: `COMMON`, `UNCOMMON`, `RARE`, `EPIC`, and `LEGENDARY`.
+- **Exact Customer Tier Weighted Roll Percentages (Option A)**:
+  - **Tier 1 (1★)**: Common **70%** | Uncommon **20%** | Rare **10%** | Epic 0% | Legendary 0%
+  - **Tier 2 (2★)**: Common **60%** | Uncommon **30%** | Rare **10%** | Epic 0% | Legendary 0%
+  - **Tier 3 (3★)**: Common **50%** | Uncommon **30%** | Rare **20%** | Epic 0% | Legendary 0%
+  - **Tier 4 (4★)**: Common **20%** | Uncommon **40%** | Rare **30%** | Epic **8%** | Legendary **2%**
+  - **Tier 5 (5★ VIP)**: Common **10%** | Uncommon **20%** | Rare **35%** | Epic **25%** | Legendary **10%**
+- **5-Rarity Classification**:
+  - **Common**: Iron, Copper, Coal, Zinc, Tin, Aluminum, Flint, Nuggets (basic resources).
+  - **Uncommon**: Gold, Redstone, Glowstone, Steel, Silver, Lead, Nickel, Osmium, Bronze, Brass (advanced metals & gold).
+  - **Rare**: Diamond, Emerald, Lapis, Amethyst, Quartz, Rubies, Sapphires, Topaz, Fluorite, Evolution stones, Mithril (gems & rare metals).
+  - **Epic**: Machinery/Magical Cores, Heavy Cores, Ghast Tears, Blaze Rods, EXP Bottles, Desh, Ostrum, Iridium, Obsidian (epic magic & space materials).
+  - **Legendary**: Netherite Ingot/Scrap, Volcano Core, Ignis Core, Void Core, Ancient Core, Totem of Undying, Echo Shard, Vibranium, Unobtainium, Calorite, Ignitium, Awakened (boss & end-game god materials).
 - **Stone & Ground Block Blacklist**:
   - Excluded plain building rocks and ground materials (Basalt, Deepslate, Tuff, Stone, Blackstone, Granite, Diorite, Andesite, Calcite, Sand, Gravel, etc.) and construction blocks (slabs, stairs, walls) from candidate reward pools.
   - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt.
-- **Yellow / Gold Tier (4★+ Rule)**:
-  - Gold Ingots, Raw Gold, and yellow-grade modded minerals drop strictly from **4-star and 5-star customers**.
-  - **Yellow Name (`Rarity.UNCOMMON`) Elimination in Tier 1–2**: Fixed an issue where items with yellow hover names (`Rarity.UNCOMMON` in vanilla/mods) were previously mapped to Tier 2. All `Rarity.UNCOMMON` items are now strictly mapped to **Tier 4 (Yellow Tier)**.
-  - **Tier 1 & Tier 2 Rarity Sanitizer**: Enforced that Tier 1 and Tier 2 reward pools ONLY drop items with `Rarity.COMMON` (white names).
-  - **Removed `minecraft:enchanted_book` from Tier 2**: Enchanted books have `Rarity.UNCOMMON` (yellow name) and have been removed from `customer_rewards/tier_2.json`, keeping them exclusively in Tier 3+.
-  - Tier 3 customers drop Diamonds (1-2), Eye of Ender, Ghast Tears, Lapis, Amethyst, and Enchanted Books.
-  - Tier 5 VIPs drop Netherite Scraps, Netherite Ingots, God-tier mod minerals (Vibranium, Unobtainium, Draconium, Calorite, Ignitium, Void Cores).
+- **Loot Table Refinements**:
+  - Removed `minecraft:enchanted_book` from `customer_rewards/tier_2.json` to preserve clean progression.
 
 #### 6. Smart Pathfinding & Collision Improvements
 - Eliminated entity collision pushbacks against dining tables.
