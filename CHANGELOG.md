@@ -59,6 +59,7 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
   - **Legendary**: Netherite Ingot/Scrap, Volcano Core, Ignis Core, Void Core, Ancient Core, Totem of Undying, Echo Shard, Vibranium, Unobtainium, Calorite, Ignitium, Awakened (boss & end-game god materials).
 - **Stone & Ground Block Blacklist**:
   - Excluded plain building rocks and ground materials (Basalt, Deepslate, Tuff, Stone, Blackstone, Granite, Diorite, Andesite, Calcite, Sand, Gravel, etc.) and construction blocks (slabs, stairs, walls) from candidate reward pools.
+  - **Universal `BlockItem` Exclusion**: Enforced that all placeable blocks (`item instanceof BlockItem`) are 100% blocked from dynamic reward scanning (with `minecraft:obsidian` preserved as the sole high-tier mineral block in Tier 4), permanently guaranteeing that stones like Basalt, Deepslate, or unmined ore blocks can never drop as restaurant loot.
   - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt.
 - **Loot Table Refinements**:
   - Removed `minecraft:enchanted_book` from `customer_rewards/tier_2.json` to preserve clean progression.

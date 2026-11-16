@@ -4,6 +4,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -12,7 +13,8 @@ import net.minecraft.world.item.Rarity;
 import java.util.*;
 
 /**
- * Dynamic reward scanner that automatically indexes minerals, ingots, gems, and materials
+ * Dynamic reward scanner that automatically indexes minerals, ingots, gems, and
+ * materials
  * from Minecraft and ANY installed mod at runtime into 5 Reward Rarities:
  * COMMON, UNCOMMON, RARE, EPIC, and LEGENDARY.
  *
@@ -37,7 +39,8 @@ public class DynamicRewardHelper {
     private static boolean initialized = false;
 
     public static synchronized void initializeIfNeeded() {
-        if (initialized) return;
+        if (initialized)
+            return;
 
         for (RewardRarity r : RewardRarity.values()) {
             RARITY_MINERAL_CACHE.put(r, new ArrayList<>());
@@ -62,11 +65,14 @@ public class DynamicRewardHelper {
 
         // Scan all registered items across Minecraft and ALL installed mods!
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item == Items.AIR) continue;
+            if (item == Items.AIR)
+                continue;
             // Skip food items
-            if (item.components().has(DataComponents.FOOD)) continue;
+            if (item.components().has(DataComponents.FOOD))
+                continue;
             // Skip equipment / tools / armor / weapons (items with durability)
-            if (item.components().has(DataComponents.MAX_DAMAGE)) continue;
+            if (item.components().has(DataComponents.MAX_DAMAGE))
+                continue;
 
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
             String path = id.getPath().toLowerCase();
@@ -104,7 +110,8 @@ public class DynamicRewardHelper {
             return true;
         }
 
-        // Structural construction blocks (slabs, stairs, walls, pillars, fences, bricks, etc.)
+        // Structural construction blocks (slabs, stairs, walls, pillars, fences,
+        // bricks, etc.)
         if (path.endsWith("_slab") || path.endsWith("_stairs") || path.endsWith("_wall")
                 || path.endsWith("_fence") || path.endsWith("_fence_gate") || path.endsWith("_pillar")
                 || path.endsWith("_bricks") || path.endsWith("_tiles") || path.endsWith("_planks")
@@ -121,11 +128,17 @@ public class DynamicRewardHelper {
     }
 
     private static boolean isMaterialCandidate(Item item, ResourceLocation id, String path) {
+        // Exclude all placeable blocks (stones, rocks, terrain, ore blocks) from restaurant loot, except Obsidian
+        if (item instanceof BlockItem && item != Items.OBSIDIAN) {
+            return false;
+        }
+
         if (isExcludedBlockOrJunk(id, path)) {
             return false;
         }
 
-        // Tag check for conventional mineral tags (excluding ore carrier/in-ground stone tags)
+        // Tag check for conventional mineral tags (excluding ore carrier/in-ground
+        // stone tags)
         boolean hasMaterialTag = item.builtInRegistryHolder().tags().anyMatch(t -> {
             String tagStr = t.location().toString().toLowerCase();
             if (tagStr.contains("in_ground") || tagStr.contains("ores_in_ground") || tagStr.contains("stone")) {
@@ -135,7 +148,8 @@ public class DynamicRewardHelper {
                     || tagStr.contains("nugget") || tagStr.contains("dust") || tagStr.contains("crystal")
                     || tagStr.endsWith("/ores") || tagStr.equals("c:ores") || tagStr.equals("forge:ores");
         });
-        if (hasMaterialTag) return true;
+        if (hasMaterialTag)
+            return true;
 
         // Path / Name heuristic for modded items
         return path.endsWith("_ingot") || path.endsWith("_gem") || path.endsWith("_crystal")
@@ -198,9 +212,11 @@ public class DynamicRewardHelper {
                 || path.contains("uranium") || path.contains("yellorite") || path.contains("cobalt")
                 || path.contains("fluorite") || path.contains("platinum") || path.contains("mithril")
                 || path.contains("evolution")
-                || (path.contains("stone") && (path.contains("fire") || path.contains("water") || path.contains("thunder")
-                    || path.contains("leaf") || path.contains("moon") || path.contains("sun") || path.contains("dusk")
-                    || path.contains("dawn") || path.contains("shiny") || path.contains("ice")))
+                || (path.contains("stone")
+                        && (path.contains("fire") || path.contains("water") || path.contains("thunder")
+                                || path.contains("leaf") || path.contains("moon") || path.contains("sun")
+                                || path.contains("dusk")
+                                || path.contains("dawn") || path.contains("shiny") || path.contains("ice")))
                 || path.contains("titanium") || path.contains("tungsten") || path.contains("palladium")
                 || path.contains("lapis") || path.contains("prismarine") || path.contains("ender")
                 || path.contains("amethyst") || path.contains("quartz") || path.contains("certus")
