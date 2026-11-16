@@ -48,6 +48,12 @@ All notable changes to the **Chef and Serve: The Culinary Exchange** mod are doc
 - **Gem Economy (3★+ Rule)**:
   - All Gems (Diamonds, Quartz, Certus Quartz, Amethyst, Rubies, Sapphires, Topaz, Fluorite, etc.) strictly drop from **3-star customers and higher**.
   - Tier 1 and Tier 2 customers drop utility resources (Coal, Copper, Iron, Redstone, Tin, Zinc, Aluminum, Lead, Osmium, Silver, Nickel) with zero gems.
+- **Boss & Machinery Core Rebalancing (Tier 4–5 Rule)**:
+  - All Cores (`*_core`, `core_*`) are strictly gated to **Tier 4 (Epic)** and **Tier 5 (Legendary)**.
+  - Legendary boss cores (such as Cataclysm's `volcano_core`, `ignis_core`, `void_core`, `ancient_core`, and `burning_ashes`) are locked to **Tier 5 VIPs**, completely preventing them from appearing in Tier 1–2 pools.
+- **Stone & Ground Block Blacklist**:
+  - Excluded plain building rocks and ground materials (Basalt, Deepslate, Tuff, Stone, Blackstone, Granite, Diorite, Andesite, Calcite, Sand, Gravel, etc.) and construction blocks (slabs, stairs, walls) from candidate reward pools.
+  - Fixed false-positive indexing caused by NeoForge `c:ores_in_ground/*` carrier tags matching vanilla Basalt.
 - **Yellow / Gold Tier (4★+ Rule)**:
   - Gold Ingots, Raw Gold, and yellow-grade modded minerals drop strictly from **4-star and 5-star customers**.
   - Tier 3 customers drop Diamonds (1-2), Eye of Ender, Ghast Tears, Lapis, Amethyst, and Enchanted Books.

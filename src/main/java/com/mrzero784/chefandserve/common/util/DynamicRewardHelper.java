@@ -60,13 +60,54 @@ public class DynamicRewardHelper {
         initialized = true;
     }
 
+    private static boolean isExcludedBlockOrJunk(ResourceLocation id, String path) {
+        // Plain building stones / ground materials (never restaurant rewards)
+        if (path.equals("basalt") || path.contains("smooth_basalt") || path.contains("polished_basalt")
+                || path.equals("stone") || path.equals("smooth_stone") || path.contains("cobblestone")
+                || path.equals("deepslate") || path.contains("cobbled_deepslate") || path.contains("polished_deepslate")
+                || path.equals("tuff") || path.contains("polished_tuff") || path.contains("tuff_bricks")
+                || path.equals("blackstone") || path.contains("polished_blackstone")
+                || path.equals("andesite") || path.contains("polished_andesite")
+                || path.equals("diorite") || path.contains("polished_diorite")
+                || path.equals("granite") || path.contains("polished_granite")
+                || path.equals("calcite") || path.equals("dripstone_block") || path.equals("pointed_dripstone")
+                || path.equals("netherrack") || path.equals("end_stone") || path.contains("sandstone")
+                || path.equals("bedrock") || path.equals("gravel") || path.equals("dirt")
+                || path.contains("grass_block") || path.equals("sand") || path.equals("red_sand")
+                || path.equals("clay") || path.contains("terracotta") || path.contains("concrete")) {
+            return true;
+        }
+
+        // Structural construction blocks (slabs, stairs, walls, pillars, fences, bricks, etc.)
+        if (path.endsWith("_slab") || path.endsWith("_stairs") || path.endsWith("_wall")
+                || path.endsWith("_fence") || path.endsWith("_fence_gate") || path.endsWith("_pillar")
+                || path.endsWith("_bricks") || path.endsWith("_tiles") || path.endsWith("_planks")
+                || path.endsWith("_door") || path.endsWith("_trapdoor") || path.endsWith("_button")
+                || path.endsWith("_pressure_plate")) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private static boolean isCoreItem(String path) {
+        return path.endsWith("_core") || path.startsWith("core_") || path.contains("_core_") || path.equals("core");
+    }
+
     private static boolean isMaterialCandidate(Item item, ResourceLocation id, String path) {
-        // Tag check for conventional mineral tags
+        if (isExcludedBlockOrJunk(id, path)) {
+            return false;
+        }
+
+        // Tag check for conventional mineral tags (excluding ore carrier/in-ground stone tags)
         boolean hasMaterialTag = item.builtInRegistryHolder().tags().anyMatch(t -> {
             String tagStr = t.location().toString().toLowerCase();
+            if (tagStr.contains("in_ground") || tagStr.contains("ores_in_ground") || tagStr.contains("stone")) {
+                return false;
+            }
             return tagStr.contains("ingot") || tagStr.contains("gem") || tagStr.contains("raw_materials")
                     || tagStr.contains("nugget") || tagStr.contains("dust") || tagStr.contains("crystal")
-                    || tagStr.contains("ores");
+                    || tagStr.endsWith("/ores") || tagStr.equals("c:ores") || tagStr.equals("forge:ores");
         });
         if (hasMaterialTag) return true;
 
@@ -74,7 +115,9 @@ public class DynamicRewardHelper {
         return path.endsWith("_ingot") || path.endsWith("_gem") || path.endsWith("_crystal")
                 || path.endsWith("_shard") || path.endsWith("_scrap") || path.startsWith("raw_")
                 || path.endsWith("_nugget") || path.endsWith("_dust")
-                || path.contains("ore") || path.contains("debris") || path.contains("core")
+                || path.endsWith("_ore") || path.startsWith("ore_") || path.contains("_ore_")
+                || path.contains("debris")
+                || isCoreItem(path)
                 || path.contains("apatite") || path.contains("bauxite") || path.contains("certus")
                 || path.contains("desh") || path.contains("ostrum") || path.contains("calorite")
                 || path.contains("draconi") || path.contains("allthemodium") || path.contains("vibranium")
@@ -89,6 +132,10 @@ public class DynamicRewardHelper {
         // User Rule: ALL Gems must drop at Tier 3 or higher (3★+)
         if (isGemItem(item, path) && tier < 3) {
             tier = 3;
+        }
+        // User Rule: ALL Cores must drop at Tier 4 or 5 (strictly NO cores at Tier 1-3)
+        if (isCoreItem(path) && tier < 4) {
+            tier = 4;
         }
         return tier;
     }
@@ -110,23 +157,25 @@ public class DynamicRewardHelper {
     }
 
     private static int evaluateBaseMaterialTier(Item item, ResourceLocation id, String path) {
-        // 1. Tier 5 (Legendary / End-Game God Materials)
+        // 1. Tier 5 (Legendary / End-Game God Materials & Legendary Boss Cores)
         if (path.contains("unobtainium") || path.contains("vibranium") || path.contains("allthemodium")
-                || path.contains("draconi") || path.contains("void_core") || path.contains("ignitium")
-                || path.contains("calorite") || path.contains("netherite") || path.contains("terrasteel")
-                || path.contains("refined_obsidian") || path.contains("stellar") || path.contains("singularity")
-                || path.contains("awakened")) {
+                || path.contains("draconi") || path.contains("void_core") || path.contains("volcano_core")
+                || path.contains("ignis_core") || path.contains("ancient_core") || path.contains("monstrous_horn")
+                || path.contains("burning_ashes") || path.contains("witherite")
+                || path.contains("ignitium") || path.contains("calorite") || path.contains("netherite")
+                || path.contains("terrasteel") || path.contains("refined_obsidian") || path.contains("stellar")
+                || path.contains("singularity") || path.contains("awakened")) {
             return 5;
         }
 
-        // 2. Tier 4 (Epic / Advanced Space & Precious Materials)
+        // 2. Tier 4 (Epic / Advanced Space, Precious Materials & Modded Machine/Magical Cores)
         if (path.contains("desh") || path.contains("ostrum") || path.contains("iridium")
                 || path.contains("mithril") || path.contains("arcane_debris")
                 || path.contains("diamond") || path.contains("emerald")
                 || path.contains("gold") || path.contains("electrum") || path.contains("rose_gold")
                 || path.contains("yellow") || path.contains("ruby") || path.contains("sapphire")
                 || path.contains("topaz") || path.contains("titanium") || path.contains("tungsten")
-                || path.contains("palladium")) {
+                || path.contains("palladium") || isCoreItem(path)) {
             return 4;
         }
 
@@ -142,7 +191,7 @@ public class DynamicRewardHelper {
             return 3;
         }
 
-        // 4. Tier 2 (Uncommon: Osmium, Lead, Silver, Nickel & Basic Metals - strictly NO gems)
+        // 4. Tier 2 (Uncommon: Osmium, Lead, Silver, Nickel & Basic Metals - strictly NO gems or cores)
         if (path.contains("osmium") || path.contains("lead") || path.contains("silver")
                 || path.contains("nickel")
                 || path.contains("iron") || path.contains("redstone")
@@ -151,11 +200,11 @@ public class DynamicRewardHelper {
             return 2;
         }
 
-        // 5. Tier 1 (Common: Zinc, Tin, Aluminum, Bauxite, Apatite, Copper, Coal, Nuggets - strictly NO gems)
+        // 5. Tier 1 (Common: Zinc, Tin, Aluminum, Bauxite, Apatite, Copper, Coal, Nuggets - strictly NO gems or cores)
         if (path.contains("zinc") || path.contains("tin") || path.contains("aluminum")
                 || path.contains("aluminium") || path.contains("bauxite") || path.contains("apatite")
                 || path.contains("copper") || path.contains("coal") || path.contains("charcoal")
-                || path.contains("nugget") || path.contains("flint") || path.contains("clay")) {
+                || path.contains("nugget") || path.contains("flint")) {
             return 1;
         }
 
