@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:villager",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:zombified_piglin",
+    "minecraft:pillager",
+    {
+      "id": "guardvillagers:guard_villager",
+      "required": false
+    }
+  ]
+}

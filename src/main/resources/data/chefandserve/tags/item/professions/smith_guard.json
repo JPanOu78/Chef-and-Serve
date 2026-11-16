@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_mutton",
+    "minecraft:baked_potato",
+    { "id": "kaleidoscope_cookery:pan_seared_knight_steak", "required": false },
+    { "id": "kaleidoscope_cookery:braised_beef_rice_bowl", "required": false },
+    { "id": "kaleidoscope_cookery:braised_beef_with_potatoes", "required": false },
+    { "id": "kaleidoscope_cookery:beef_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:beef_meatball_soup", "required": false },
+    { "id": "kaleidoscope_cookery:four_joy_meatball_soup", "required": false },
+    { "id": "kaleidoscope_cookery:donkey_burger", "required": false },
+    { "id": "kaleidoscope_cookery:cold_roasted_meat", "required": false },
+    { "id": "kaleidoscope_cookery:hot_dry_noodles", "required": false }
+  ]
+}
+

@@ -1,0 +1,34 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:mushroom_stew",
+    "minecraft:beetroot_soup",
+    "minecraft:rabbit_stew",
+    "minecraft:suspicious_stew",
+    { "id": "kaleidoscope_cookery:pork_bone_soup", "required": false },
+    { "id": "kaleidoscope_cookery:seafood_miso_soup", "required": false },
+    { "id": "kaleidoscope_cookery:fearsome_thick_soup", "required": false },
+    { "id": "kaleidoscope_cookery:lamb_and_radish_soup", "required": false },
+    { "id": "kaleidoscope_cookery:braised_beef_with_potatoes", "required": false },
+    { "id": "kaleidoscope_cookery:wild_mushroom_rabbit_soup", "required": false },
+    { "id": "kaleidoscope_cookery:pufferfish_soup", "required": false },
+    { "id": "kaleidoscope_cookery:borscht", "required": false },
+    { "id": "kaleidoscope_cookery:beef_meatball_soup", "required": false },
+    { "id": "kaleidoscope_cookery:chicken_and_mushroom_stew", "required": false },
+    { "id": "kaleidoscope_cookery:spicy_blood_stew", "required": false },
+    { "id": "kaleidoscope_cookery:dough_drop_soup", "required": false },
+    { "id": "kaleidoscope_cookery:four_joy_meatball_soup", "required": false },
+    { "id": "kaleidoscope_cookery:brown_mushroom_pot_soup", "required": false },
+    { "id": "kaleidoscope_cookery:red_mushroom_pot_soup", "required": false },
+    { "id": "kaleidoscope_cookery:crimson_fungus_pot_soup", "required": false },
+    { "id": "kaleidoscope_cookery:warped_fungus_pot_soup", "required": false },
+    { "id": "kaleidoscope_cookery:laba_congee", "required": false },
+    { "id": "kaleidoscope_cookery:beef_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:hui_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:udon_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:hot_dry_noodles", "required": false },
+    { "id": "kaleidoscope_cookery:tea_egg", "required": false },
+    { "id": "kaleidoscope_cookery:clay_pot_milk_tea", "required": false }
+  ]
+}
+

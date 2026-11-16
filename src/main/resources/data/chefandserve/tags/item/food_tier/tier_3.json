@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:rabbit_stew",
+    "minecraft:suspicious_stew",
+    { "id": "#farmersdelight:pasta_meals", "required": false },
+    { "id": "#farmersdelight:soups", "required": false },
+    { "id": "#farmersdelight:dumplings", "required": false }
+  ]
+}
+

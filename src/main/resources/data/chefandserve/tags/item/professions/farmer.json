@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bread",
+    "minecraft:baked_potato",
+    "minecraft:pumpkin_pie",
+    "minecraft:mushroom_stew",
+    "minecraft:beetroot_soup",
+    { "id": "kaleidoscope_cookery:cooked_rice", "required": false },
+    { "id": "kaleidoscope_cookery:egg_fried_rice", "required": false },
+    { "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes", "required": false },
+    { "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl", "required": false },
+    { "id": "kaleidoscope_cookery:stuffed_tiger_skin_pepper", "required": false },
+    { "id": "kaleidoscope_cookery:borscht", "required": false },
+    { "id": "kaleidoscope_cookery:laba_congee", "required": false },
+    { "id": "kaleidoscope_cookery:candied_potato", "required": false },
+    { "id": "kaleidoscope_cookery:fried_spring_roll", "required": false },
+    { "id": "kaleidoscope_cookery:bamboo_tube_rice", "required": false }
+  ]
+}
+

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "minecraft:warden",
+    "minecraft:elder_guardian",
+    "minecraft:giant",
+    "minecraft:creeper",
+    "minecraft:slime",
+    "minecraft:magma_cube",
+    "minecraft:ghast",
+    "minecraft:phantom",
+    "minecraft:shulker",
+    "minecraft:blaze",
+    "minecraft:silverfish",
+    "minecraft:endermite",
+    "minecraft:bat",
+    "minecraft:vex",
+    "minecraft:allay",
+    "minecraft:armor_stand"
+  ]
+}

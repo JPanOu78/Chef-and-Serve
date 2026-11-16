@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cooked_mutton",
+    "minecraft:rabbit_stew",
+    "minecraft:bread",
+    { "id": "kaleidoscope_cookery:cooked_lamb_chops", "required": false },
+    { "id": "kaleidoscope_cookery:lamb_and_radish_soup", "required": false },
+    { "id": "kaleidoscope_cookery:samsa", "required": false },
+    { "id": "kaleidoscope_cookery:meat_pie", "required": false },
+    { "id": "kaleidoscope_cookery:baozi", "required": false },
+    { "id": "kaleidoscope_cookery:wild_mushroom_rabbit_soup", "required": false }
+  ]
+}
+

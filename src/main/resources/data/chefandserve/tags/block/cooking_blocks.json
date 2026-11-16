@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    { "id": "kaleidoscope_cookery:pot", "required": false },
+    { "id": "kaleidoscope_cookery:stockpot", "required": false },
+    { "id": "kaleidoscope_cookery:steamer", "required": false },
+    { "id": "kaleidoscope_cookery:shawarma_spit", "required": false },
+    { "id": "kaleidoscope_cookery:teapot", "required": false },
+    { "id": "kaleidoscope_cookery:bamboo_tray", "required": false },
+    { "id": "kaleidoscope_cookery:chopping_board", "required": false },
+    { "id": "kaleidoscope_cookery:millstone", "required": false },
+    { "id": "kaleidoscope_japanese_food:cooking_mat", "required": false },
+    { "id": "kaleidoscope_japanese_food:sushi_mat", "required": false },
+    { "id": "kaleidoscope_japanese_food:tamagoyaki", "required": false },
+    { "id": "kaleidoscope_japanese_food:sushi_disc", "required": false },
+    { "id": "kaleidoscope_japanese_food:wooden_plate", "required": false }
+  ]
+}
+

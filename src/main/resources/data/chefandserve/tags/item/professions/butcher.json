@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_rabbit",
+    { "id": "kaleidoscope_cookery:braised_beef", "required": false },
+    { "id": "kaleidoscope_cookery:braised_beef_rice_bowl", "required": false },
+    { "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers", "required": false },
+    { "id": "kaleidoscope_cookery:sweet_and_sour_pork", "required": false },
+    { "id": "kaleidoscope_cookery:braised_pork_ribs", "required": false },
+    { "id": "kaleidoscope_cookery:dongpo_pork", "required": false },
+    { "id": "kaleidoscope_cookery:donkey_burger", "required": false },
+    { "id": "kaleidoscope_cookery:pork_bone_soup", "required": false },
+    { "id": "kaleidoscope_cookery:spicy_chicken", "required": false },
+    { "id": "kaleidoscope_cookery:cooked_pork_belly", "required": false },
+    { "id": "kaleidoscope_cookery:cooked_meatball", "required": false }
+  ]
+}
+

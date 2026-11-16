@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cooked_beef",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_salmon",
+    "minecraft:pumpkin_pie",
+    "minecraft:beetroot_soup",
+    "minecraft:honey_bottle",
+    { "id": "#farmersdelight:pies", "required": false },
+    { "id": "#farmersdelight:sandwiches", "required": false }
+  ]
+}
+

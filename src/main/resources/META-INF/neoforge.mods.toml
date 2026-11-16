@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="chefandserve"
+version="1.0.0"
+displayName="Chef and Serve"
+description='''Chef and Serve: The Culinary Exchange - An RPG cooking proficiency, restaurant hosting, and wandering customer NPC hospitality mod for Minecraft!'''
+authors="mrzero784"
+
+[[dependencies.chefandserve]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.chefandserve]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+
+

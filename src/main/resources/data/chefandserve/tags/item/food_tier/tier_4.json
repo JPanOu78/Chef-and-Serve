@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:golden_carrot",
+    "minecraft:glistering_melon_slice",
+    { "id": "#farmersdelight:meals", "required": false },
+    { "id": "#farmersdelight:comfort_foods", "required": false }
+  ]
+}
+

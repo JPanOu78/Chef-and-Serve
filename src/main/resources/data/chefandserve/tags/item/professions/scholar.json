@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bread",
+    "minecraft:cookie",
+    "minecraft:pumpkin_pie",
+    "minecraft:cake",
+    "minecraft:mushroom_stew",
+    { "id": "kaleidoscope_cookery:baozi", "required": false },
+    { "id": "kaleidoscope_cookery:dumpling", "required": false },
+    { "id": "kaleidoscope_cookery:shengjian_mantou", "required": false },
+    { "id": "kaleidoscope_cookery:mantou", "required": false },
+    { "id": "kaleidoscope_cookery:tea_egg", "required": false },
+    { "id": "kaleidoscope_cookery:udon_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:hui_noodle", "required": false },
+    { "id": "kaleidoscope_cookery:qingtuan", "required": false },
+    { "id": "kaleidoscope_cookery:zongzi", "required": false },
+    { "id": "kaleidoscope_cookery:sticky_rice_cake", "required": false },
+    { "id": "kaleidoscope_japanese_food:tamagoyaki", "required": false },
+    { "id": "kaleidoscope_japanese_food:tamago_sushi", "required": false },
+    { "id": "kaleidoscope_japanese_food:salmon_sushi", "required": false }
+  ]
+}
+

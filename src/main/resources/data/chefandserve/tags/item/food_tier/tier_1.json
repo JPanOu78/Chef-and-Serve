@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bread",
+    "minecraft:baked_potato",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_chicken",
+    "minecraft:mushroom_stew",
+    "minecraft:cookie",
+    "minecraft:apple",
+    "minecraft:dried_kelp",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    { "id": "#farmersdelight:cabbage_rolls", "required": false },
+    { "id": "#farmersdelight:fried_egg", "required": false }
+  ]
+}
+

@@ -1,0 +1,10 @@
+﻿{
+  "replace": false,
+  "values": [
+    "#chefandserve:categories/roasting_smoking",
+    "#chefandserve:categories/stewing_boiling",
+    "#chefandserve:categories/baking_pastry",
+    "#chefandserve:categories/golden_alchemy"
+  ]
+}
+
