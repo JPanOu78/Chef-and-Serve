@@ -804,7 +804,7 @@ public class ChefCustomerEntity extends PathfinderMob implements MenuProvider {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         } else if (state == STATE_WAITING_FOOD) {
-            if (tryServeItem(heldItem)) {
+            if (tryServeItem(player, heldItem)) {
                 return InteractionResult.sidedSuccess(level().isClientSide);
             } else {
                 if (!level().isClientSide && player instanceof ServerPlayer serverPlayer) {
